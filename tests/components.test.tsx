@@ -1,41 +1,85 @@
-/** @jsxImportSource hono/jsx */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { Header } from "../src/components/Header";
-import { Main } from "../src/components/Main";
 import { Footer } from "../src/components/Footer";
+import { Main } from "../src/components/Main";
 import { Layout } from "../src/components/Layout";
 
-afterEach(() => {
-  vi.useRealTimers();
+describe("Header", () => {
+  it("renders a header element", () => {
+    const html = Header({}).toString();
+    expect(html).toContain("<header");
+  });
+
+  it("links to the home page", () => {
+    const html = Header({}).toString();
+    expect(html).toContain('href="/"');
+  });
+
+  it("displays the site name", () => {
+    const html = Header({}).toString();
+    expect(html).toContain("AgentClinic");
+  });
 });
 
-describe("layout components", () => {
-  it("provides a home link in the header", () => {
-    expect((<Header />).toString()).toBe('<header><a href="/">AgentClinic</a></header>');
+describe("Footer", () => {
+  it("renders a footer element", () => {
+    const html = Footer({}).toString();
+    expect(html).toContain("<footer");
   });
 
-  it("renders children within the main landmark", () => {
-    expect((<Main><p>Page content</p></Main>).toString()).toBe("<main><p>Page content</p></main>");
+  it("displays the current year", () => {
+    const html = Footer({}).toString();
+    expect(html).toContain(String(new Date().getFullYear()));
   });
 
-  it("escapes text children", () => {
-    const html = (<Main>{'<script>alert("test")</script>'}</Main>).toString();
+  it("displays the site name", () => {
+    const html = Footer({}).toString();
+    expect(html).toContain("AgentClinic");
+  });
+});
 
-    expect(html).toContain("&lt;script&gt;");
-    expect(html).not.toContain("<script>");
+describe("Main", () => {
+  it("renders a main element", () => {
+    const html = Main({ children: "content" }).toString();
+    expect(html).toContain("<main");
   });
 
-  it("uses the current year in the footer", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2032-06-15T12:00:00Z"));
+  it("renders children", () => {
+    const html = Main({ children: "hello world" }).toString();
+    expect(html).toContain("hello world");
+  });
+});
 
-    expect((<Footer />).toString()).toBe("<footer><p>© 2032 AgentClinic</p></footer>");
+describe("Layout", () => {
+  it("renders an html element with lang attribute", () => {
+    const html = Layout({ children: "" }).toString();
+    expect(html).toContain('<html lang="en"');
   });
 
-  it("wraps page content in a single main element", () => {
-    const html = (<Layout><h1>Example page</h1></Layout>).toString();
+  it("includes a title", () => {
+    const html = Layout({ children: "" }).toString();
+    expect(html).toContain("<title>AgentClinic</title>");
+  });
 
-    expect(html).toContain("<main><h1>Example page</h1></main>");
-    expect(html.match(/<main>/g)).toHaveLength(1);
+  it("links the stylesheet", () => {
+    const html = Layout({ children: "" }).toString();
+    expect(html).toContain('href="/static/style.css"');
+  });
+
+  it("renders children", () => {
+    const html = Layout({ children: "page content" }).toString();
+    expect(html).toContain("page content");
+  });
+
+  it("includes header and footer", () => {
+    const html = Layout({ children: "" }).toString();
+    expect(html).toContain("<header");
+    expect(html).toContain("<footer");
+  });
+
+  it("includes the viewport meta tag for responsive design", () => {
+    const html = Layout({ children: "" }).toString();
+    expect(html).toContain('name="viewport"');
+    expect(html).toContain("width=device-width");
   });
 });

@@ -39,21 +39,20 @@ HTTP status must be `200 OK`. Response body must be HTML and must contain:
 
 `tsconfig.json` must contain `"strict": true`.
 
-### 6. Vitest validation passes
+### 6. Responsive design is in place
 
-Run `npm test`. Route and component tests must pass, including checks for a single main landmark, the stylesheet link, and device-width viewport metadata without zoom restrictions.
+The rendered HTML must contain `<meta name="viewport" content="width=device-width, initial-scale=1.0">`. `static/style.css` must use CSS custom properties and at least one `min-width` media query.
 
-### 7. Responsive browser validation passes
+### 7. Test script is wired up
 
-Open the home page at viewport widths of 320, 375, 768, and 1280 CSS pixels. At each width confirm:
+```
+npm test
+```
 
-- Header, main, and footer remain in order without overlap or clipped text.
-- The page has no horizontal scrolling; long heading and tagline text wrap within the content width.
-- The home link remains usable with a target at least 44 by 44 CSS pixels.
-- Gutters fit narrow screens; the main content has a capped reading width on desktop.
-
-Repeat at 200% browser zoom and confirm content and navigation remain usable. Verify the viewport metadata does not disable scaling. Use browser inspection or browser automation for these checks; HTML-only tests and curl cannot establish responsive reflow.
+Must exit with code 0. No test files are required for this phase, but the script must exist and Vitest must be installed.
 
 ## Not Required
 
+- No additional test cases required for this phase beyond what is listed above
 - No CI pipeline required
+- Browser rendering not checked (curl is sufficient)

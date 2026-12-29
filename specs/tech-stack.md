@@ -10,7 +10,7 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 | Runtime | Node.js | Stable, well-supported, vast ecosystem |
 | Server framework | **Hono** | Lightweight, TypeScript-first, fast, excellent DX; routes and middleware feel natural |
 | Templating | Hono JSX (server-side) | JSX without React overhead; components are just functions |
-| CSS | Plain CSS + CSS custom properties | Mobile-first responsive layouts with fluid sizing and media queries; no CSS build step required |
+| CSS | Plain CSS + CSS custom properties | No build step required; mobile-first responsive layout; Steve gets a modern, attractive result on any device |
 
 ## Recommended: Hono
 
@@ -21,13 +21,6 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 - Middleware model is simple and composable
 - Runs on Node, Deno, Bun, and edge runtimes without changes
 
-## Responsive Design
-
-- All pages use the shared layout and `<meta name="viewport" content="width=device-width, initial-scale=1.0">`; browser zoom remains enabled.
-- Start with a single-column layout at 320 CSS pixels. Use flexible widths, wrapping text, responsive media, and a capped reading width; add media queries when content needs more space.
-- Use relative units and shared CSS custom properties for spacing. Navigation and controls must remain usable on touch screens, with primary targets at least 44 by 44 CSS pixels.
-- Follow the viewport and zoom acceptance criteria in `mission.md` for every feature. Keep wide tables in labeled local scroll regions rather than causing page-level overflow.
-
 ## Data
 
 - **SQLite** (via `better-sqlite3`) for local development and early production — simple, embedded, no infrastructure
@@ -35,17 +28,19 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 
 ## Testing
 
-- **Vitest** is the test runner for automated validation of application behavior and spec acceptance criteria.
-- Write TypeScript tests in `*.test.ts` or `*.test.tsx` files.
-- Run `npm test` (`vitest run`) for a single validation run that exits with a nonzero status on failure.
-- Run `npm run typecheck` alongside the tests to validate TypeScript types.
-- Vitest covers markup and behavior, including the viewport metadata. Validate actual reflow in a browser at 320, 375, 768, and 1280 CSS pixels and at 200% zoom; server-rendered HTML assertions alone do not verify layout.
+- **Vitest** — fast, TypeScript-native, compatible with the rest of the stack
+- Tests live alongside source files or in a `tests/` directory
+- Run via `npm test`; CI must pass before merge
 
 ## Tooling
 
 - `tsx` for development (run TypeScript directly, no build step needed)
 - `tsc` for production builds
 - `prettier` for formatting
+
+## CSS Approach
+
+All CSS is mobile-first: base styles target small screens and `min-width` media queries progressively enhance for larger viewports. CSS custom properties hold spacing, color, and sizing tokens so values stay consistent across breakpoints. No CSS framework or build step — the browser receives a single flat stylesheet.
 
 ## What We Are Not Using
 

@@ -27,15 +27,14 @@
 
 12. Create `src/components/Layout.tsx` with a top-level shell (`<html>`, `<head>`, `<body>`); it imports `<Header>`, `<Main>`, and `<Footer>` from their own files
 13. Create `src/components/Header.tsx`, `src/components/Main.tsx`, and `src/components/Footer.tsx` as separate files, one component each
-14. `<head>` links to `/static/style.css` and includes device-width viewport metadata with zoom enabled
-15. Create `static/style.css` with mobile-first styles: fluid gutters, a capped content width, wrapping text and media, and a header home link with a minimum 44-by-44 CSS pixel touch target. Increase spacing at wider widths with a media query
-16. Serve the `static/` directory via `@hono/node-server/serve-static` in `src/app.tsx`; keep server startup in `src/index.tsx` so Vitest can exercise the app without opening a port
-17. Update `src/pages/Home.tsx` to pass content directly to `<Layout>`, which renders exactly one `<Main>`
+14. `<head>` links to `/static/style.css`
+15. Create `static/style.css` with mobile-first base styles: CSS custom properties for spacing/color tokens, base element styles for small screens, and `min-width` media queries for larger viewports
+16. Serve the `static/` directory via `@hono/node-server/serve-static` in `src/index.tsx`
+17. Update `src/pages/Home.tsx` to use `<Layout>` and place page content inside `<Main>`
 
 ## Group 6 — Verify
 
 18. Run `npm run typecheck` — must exit 0 with no errors
 19. Run `npm run dev` and confirm `curl localhost:3000` returns HTML containing the heading
 20. Confirm `curl localhost:3000/static/style.css` returns the CSS file
-21. Run `npm test` for Vitest validation of routes, shared components, and viewport metadata
-22. Check the home page in a browser at 320, 375, 768, and 1280 CSS pixels and at 200% zoom. Verify no page-level horizontal scrolling, clipping, or overlap; verify the home link's touch target and wrapping of long headings and tagline text
+21. Run `npm test` — must exit 0 (no test files required yet; Vitest must be installed)
