@@ -1,13 +1,68 @@
-@import url("./layout.css");
+:root {
+  --page-gutter: 1rem;
+  --content-width: 60rem;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color: #1a1a1a;
   background: #fff;
+  overflow-wrap: anywhere;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem var(--page-gutter);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: var(--page-gutter);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+footer {
+  padding: 1rem var(--page-gutter);
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
 }

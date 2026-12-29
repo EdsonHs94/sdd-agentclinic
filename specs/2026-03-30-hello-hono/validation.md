@@ -39,12 +39,21 @@ HTTP status must be `200 OK`. Response body must be HTML and must contain:
 
 `tsconfig.json` must contain `"strict": true`.
 
-### 6. Layout subcomponents have separate files
+### 6. Vitest validation passes
 
-Confirm `src/components/Header.tsx`, `src/components/Main.tsx`, and `src/components/Footer.tsx` each define and export their respective component. `src/components/Layout.tsx` must import all three and render them in header/main/footer order. The home page response must contain exactly one `<main>` element.
+Run `npm test`. Route and component tests must pass, including checks for a single main landmark, the stylesheet link, and device-width viewport metadata without zoom restrictions.
+
+### 7. Responsive browser validation passes
+
+Open the home page at viewport widths of 320, 375, 768, and 1280 CSS pixels. At each width confirm:
+
+- Header, main, and footer remain in order without overlap or clipped text.
+- The page has no horizontal scrolling; long heading and tagline text wrap within the content width.
+- The home link remains usable with a target at least 44 by 44 CSS pixels.
+- Gutters fit narrow screens; the main content has a capped reading width on desktop.
+
+Repeat at 200% browser zoom and confirm content and navigation remain usable. Verify the viewport metadata does not disable scaling. Use browser inspection or browser automation for these checks; HTML-only tests and curl cannot establish responsive reflow.
 
 ## Not Required
 
-- No automated tests needed for this phase
 - No CI pipeline required
-- Browser rendering not checked (curl is sufficient)

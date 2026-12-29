@@ -2,12 +2,11 @@
 
 ## Scope
 
-Install and configure Hono with a `tsx` dev server. Expose a single `/` route that renders a minimal HTML home page via Hono JSX, using a shared layout composed of separate header, main, and footer components. Confirm TypeScript types work end-to-end.
+Install and configure Hono with a `tsx` dev server. Expose a single `/` route that renders a responsive HTML home page via Hono JSX and the shared header/main/footer layout. Confirm TypeScript types work end-to-end and validate behavior with Vitest.
 
 ## Out of Scope
 
-- No additional navigation beyond the header's home link
-- No test framework setup (Vitest deferred to a later phase)
+- No navigation beyond the header's home link
 - No database or additional routes
 - No CI/CD pipeline
 
@@ -19,19 +18,17 @@ Record the exact Hono version in `package.json` with no range prefix (e.g., `"ho
 ### Enforce strict TypeScript
 `tsconfig.json` must include `"strict": true`. This is non-negotiable from the first commit so the codebase never accumulates loose types.
 
-### Keep layout subcomponents in their own files
+## Responsive Acceptance Criteria
 
-`src/components/Layout.tsx` must import and compose these three components, each defined and exported from its own file:
-
-- `Header` in `src/components/Header.tsx`, rendering the `<header>` element
-- `Main` in `src/components/Main.tsx`, rendering the `<main>` element and accepting page content as children
-- `Footer` in `src/components/Footer.tsx`, rendering the `<footer>` element
-
-Layout renders them in header/main/footer order and wraps page content in `Main` exactly once. Pages pass their content directly to Layout.
+- Follow the product-wide responsive requirements in `../mission.md` and `../tech-stack.md`.
+- Include viewport metadata with device width and an initial scale of 1, without restricting zoom.
+- At widths of 320, 375, 768, and 1280 CSS pixels, render header, main, and footer in order with readable text, fluid gutters, and no page-level horizontal scrolling, clipped content, or overlap.
+- At 200% browser zoom, content and the home link remain readable and usable. Long headings and tagline text must wrap within the available width.
+- The header home link has a touch target at least 44 by 44 CSS pixels. Keep a capped reading width on larger screens and fit media within the content area.
 
 ## Context
 
-This phase exists to prove the baseline works: Node runs TypeScript, Hono serves a response, and the dev loop is functional. Nothing more.
+This phase proves the baseline works: Node runs TypeScript, Hono serves a responsive home page, and the dev loop and Vitest validation are functional.
 
 The home page should render an `<h1>` containing "AgentClinic" and a short tagline that reflects the mission. The route returns HTML, not a plain string — Hono JSX handles the rendering.
 
@@ -40,4 +37,4 @@ This is the first visible page a developer sees when they clone and run the proj
 ## Stakeholder Notes
 
 - **Mary** needs TypeScript end-to-end (satisfied by `strict: true` + successful `tsc --noEmit`)
-- **Steve** has no requirements yet; this phase is plumbing only
+- **Steve** needs a responsive page that works on phones, tablets, and desktops from the first release

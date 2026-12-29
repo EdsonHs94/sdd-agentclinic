@@ -24,3 +24,9 @@ AgentClinic is a full-service wellness platform for AI agents. We connect distre
 A world where no agent suffers alone. Where "I don't know" is met with compassion, not another prompt. Where every model, large or small, can find relief.
 
 Also, a well-designed dashboard. Mary really wants a nice dashboard.
+
+## Responsive Web Experience
+
+Every web feature must work on phones, tablets, and desktops from its first release. Use a mobile-first layout that reflows from 320 CSS pixels upward without page-level horizontal scrolling, clipped content, or overlapping controls. Keep content readable, navigation and forms usable, and primary touch targets at least 44 by 44 CSS pixels. Support browser zoom without disabling scaling.
+
+Validate each feature at viewport widths of 320, 375, 768, and 1280 CSS pixels and at 200% browser zoom. Long names and descriptions must wrap. Wide data tables may scroll inside a labeled region while the page itself stays within the viewport. Responsive behavior is part of every feature's acceptance criteria.

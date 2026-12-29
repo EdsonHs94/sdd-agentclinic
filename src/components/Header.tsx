@@ -1,7 +1,7 @@
-import type { FC } from "hono/jsx";
+import {FC} from "hono/jsx";
 
 export const Header: FC = () => (
-  <header>
-    <a href="/">AgentClinic !! </a>
-  </header>
+    <header>
+        <a href="/">AgentClinic</a>
+    </header>
 );
